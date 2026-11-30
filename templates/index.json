@@ -13,11 +13,7 @@
       "blocks": {},
       "block_order": [],
       "settings": {
-        "show_collection_name": false,
-        "heading": "No products",
-        "text": "Unfortunately, we couldn’t find any products in this collection.",
-        "button_label": "Browse all products",
-        "sidebar_toggle": "Menu"
+        "show_collection_name": false
       },
       "disabled": null
     }

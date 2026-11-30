@@ -87,6 +87,8 @@
           {% endif %}
         {% endpaginate %}
       {% else %}
+        {% assign cleanstate_heading = "store.empty_collection.heading" | user_t | default: "No products" %}
+        {% assign cleanstate_text = "store.empty_collection.text" | user_t | default: "Unfortunately, we couldn’t find any products in this collection." %}
         {% include "cleanstate" %}
       {% endif %}
     </div>
@@ -120,29 +122,8 @@
       "label": "Enable sticky sidebar"
     },
     {
-      "type": "text",
-      "id": "sidebar_toggle",
-      "label": "Menu toggle label",
-      "default": "Menu"
-    },
-    {
       "type": "header",
       "content": "Cleanstate"
-    },
-    {
-      "id": "heading",
-      "label": "Heading",
-      "type": "text"
-    },
-    {
-      "id": "text",
-      "label": "Text",
-      "type": "textarea"
-    },
-    {
-      "id": "button_label",
-      "label": "Button label",
-      "type": "text"
     },
     {
       "id": "button_background",

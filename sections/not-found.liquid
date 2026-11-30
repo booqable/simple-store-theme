@@ -1,0 +1,40 @@
+{{ "image-banner.css" | asset_url | stylesheet_tag }}
+
+<style>
+  .not-found .image-banner__overlay {
+    background-color: #D9E3F0;
+    opacity: 0.6;
+  }
+
+  .not-found .image-banner__title,
+  .not-found .image-banner__text {
+    color: var(--color-primary-foreground);
+  }
+
+  .not-found .bq-button {
+    background-color: var(--color-accent-background);
+    color: var(--color-accent-foreground);
+  }
+</style>
+
+<div class="not-found image-banner__wrapper image-banner__wrapper--fluid-width">
+  <div class="image-banner__inner image-banner__inner--align-left image-banner__inner--spacing-md">
+    <span class="image-banner__overlay"></span>
+    <h1 class="image-banner__title image-banner__title--size-lg">{{ "store.not_found.heading" | user_t | default: "404" }}</h1>
+    <p class="image-banner__text image-banner__text--size-md">{{ "store.not_found.text" | user_t | default: "Oops, the page you're looking for does not exist." }}</p>
+    <div class="image-banner__button-container image-banner__button-container--align-left">
+      <a class="bq-button bq-button--size-md bq-button--solid" href="{{ routes.root_url }}">
+        {{ "store.not_found.button" | user_t | default: "Go to Homepage" }}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Not found",
+  "tag": "section",
+  "class": "image-banner",
+  "templates": ["404"]
+}
+{% endschema %}

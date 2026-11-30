@@ -16,12 +16,12 @@
 </style>
 
 <div class="cleanstate-{{ section.key }} cleanstate">
-  <h2 class="cleanstate__title">{{ section.settings.heading }}</h2>
-  <p class="cleanstate__description">{{ section.settings.text }}</p>
+  <h2 class="cleanstate__title">{{ cleanstate_heading }}</h2>
+  <p class="cleanstate__description">{{ cleanstate_text }}</p>
   <a
     href="{{ routes.root_url }}"
     class="bq-button bq-button--solid bq-button--size-md"
   >
-    {{ section.settings.button_label }}
+    {{ "store.browse_all_products" | user_t | default: "Browse all products" }}
   </a>
 </div>
