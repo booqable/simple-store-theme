@@ -223,6 +223,9 @@
 
     height: calc(100vh - 30px);
 
+    display: flex;
+    flex-direction: column;
+
     background-color: var(--color-primary-background);
 
     border-top-left-radius: 8px;
@@ -232,7 +235,9 @@
   }
 
   .sidebar-navigation__inner {
-    height: 100%;
+    /* Fill the space left under the header, so the list scrolls to the end */
+    flex: 1;
+    min-height: 0;
 
     padding: 0 0 35px;
 
