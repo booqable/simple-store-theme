@@ -6,18 +6,9 @@
 
 .list-menu__item [id^="sidebar-navigation-menu-child-"]:checked ~ .list-submenu,
 .list-menu__item [id^="sidebar-navigation-menu-grandchild-"]:checked ~ .list-submenu {
-  max-height: 100vh;
-
-  transition: max-height 200ms;
-}
-
-/* Desktop: no cap, a fixed max-height clips long collection trees */
-@media (min-width: 991px) {
-  .list-menu__item [id^="sidebar-navigation-menu-child-"]:checked ~ .list-submenu,
-  .list-menu__item [id^="sidebar-navigation-menu-grandchild-"]:checked ~ .list-submenu {
-    max-height: none;
-    overflow: visible;
-  }
+  /* No cap: a fixed max-height (e.g. 100vh) clips long collection trees */
+  max-height: none;
+  overflow: visible;
 }
 
 [id^="sidebar-navigation-menu-child-"]:checked + .list-menu__item-wrapper .list-menu__item-caret,
