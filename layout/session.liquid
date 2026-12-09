@@ -50,6 +50,14 @@
           {% endif %}
         </a>
     </div>
+
+    {% assign header_apps = header_theme_apps %}
+    {% if header_apps != blank %}
+      {{ "app.css" | asset_url | stylesheet_tag }}
+      <div class="sessions-header__apps">
+        {{ header_apps }}
+      </div>
+    {% endif %}
   </div>
 
   <main id="main">

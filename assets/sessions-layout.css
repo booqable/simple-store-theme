@@ -1,3 +1,12 @@
 .sessions-header {
-  padding: 16px 24px;  
+  padding: 16px 24px;
+}
+
+.sessions-header__apps {
+  flex-shrink: 0;
+}
+
+/* Rendered once, in desktop size, for every screen width */
+.sessions-header__apps .app-desktop {
+  display: block;
 }
