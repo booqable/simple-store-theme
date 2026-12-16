@@ -14,8 +14,7 @@
           "menu": "",
           "logo": "",
           "background_color": "",
-          "foreground_color": "",
-          "search_placeholder": "What are you looking for?"
+          "foreground_color": ""
         },
         "disabled": null
       },
@@ -24,8 +23,7 @@
         "blocks": {},
         "block_order": [],
         "settings": {
-          "show_copyright": true,
-          "privacy_policy_link_text": "Privacy policy"
+          "show_copyright": true
         },
         "disabled": null
       }
