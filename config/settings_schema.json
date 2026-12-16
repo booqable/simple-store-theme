@@ -184,32 +184,27 @@
       {
         "type": "text",
         "id": "cookie_notice_consent_modal_title",
-        "label": "Title",
-        "default": "This website uses cookies"
+        "label": "Title"
       },
       {
         "type": "text",
         "id": "cookie_notice_consent_modal_description",
-        "label": "Description",
-        "default": "This website collects cookies to deliver you the best possible user experience."
+        "label": "Description"
       },
       {
         "type": "text",
         "id": "cookie_notice_consent_modal_accept_all",
-        "label": "All cookies button label",
-        "default": "Accept all"
+        "label": "All cookies button label"
       },
       {
         "type": "text",
         "id": "cookie_notice_consent_modal_accept_essential",
-        "label": "Essential cookies button label",
-        "default": "Accept only essential"
+        "label": "Essential cookies button label"
       },
       {
         "type": "text",
         "id": "cookie_notice_consent_modal_manage_preferences",
-        "label": "Cookie preferences button label",
-        "default": "Manage preferences"
+        "label": "Cookie preferences button label"
       },
       {
         "type": "header",
@@ -218,62 +213,52 @@
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_title",
-        "label": "Title",
-        "default": "Manage your cookie preferences"
+        "label": "Title"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_accept_all",
-        "label": "All cookies button label",
-        "default": "Accept all"
+        "label": "All cookies button label"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_accept_essential",
-        "label": "Essential cookies button label",
-        "default": "Accept only essential"
+        "label": "Essential cookies button label"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_save_preferences",
-        "label": "Save preferences button label",
-        "default": "Save preferences"
+        "label": "Save preferences button label"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_description_heading",
-        "label": "Description heading",
-        "default": "Your Privacy Choices"
+        "label": "Description heading"
       },
       {
         "type": "textarea",
         "id": "cookie_notice_preferences_modal_description_body",
-        "label": "Description text",
-        "default": "In this panel you can express some preferences related to the processing of your personal information. If you allow Performance and Analytics cookies, your data may be used for personalization of ads across Google and other platforms. To deny your consent to the specific processing activities described below, switch the toggles to off and confirm you want to save your choices."
+        "label": "Description text"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_essential_cookies_title",
-        "label": "Essential cookies title",
-        "default": "Strictly Necessary cookies"
+        "label": "Essential cookies title"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_essential_cookies_description",
-        "label": "Essential cookies description",
-        "default": "These cookies are essential for the proper functioning of the website and cannot be disabled."
+        "label": "Essential cookies description"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_tracking_cookies_title",
-        "label": "Tracking cookies title",
-        "default": "Performance and Analytics"
+        "label": "Tracking cookies title"
       },
       {
         "type": "text",
         "id": "cookie_notice_preferences_modal_tracking_cookies_description",
-        "label": "Tracking cookies description",
-        "default": "These cookies collect information about how you use our website. All of the data is anonymized and cannot be used to identify you."
+        "label": "Tracking cookies description"
       }
     ]
   }
