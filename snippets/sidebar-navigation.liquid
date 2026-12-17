@@ -32,7 +32,7 @@
                 {% assign url = link.url | strip %}
                 <li class="list-menu__item">
                   <a href="{{ link.url }}" class="sidebar-navigation-menu__link {% if current_url == url %}sidebar-navigation-menu__link--current{% endif %}">
-                    {% if current_url == url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ link.title }}
+                    {% if current_url == url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ link.title | escape_once }}
                   </a>
                   {% if link.items_count > 0 %}
                     <input type="checkbox" id="sidebar-navigation-menu-child-{{ menu_index }}-{{ forloop.index }}{% if mode == "mobile" %}-mobile{% endif %}" {% if mode == "desktop" %}checked{% endif %}>
@@ -44,7 +44,7 @@
                         {% assign url = childlink.url | strip %}
                         <li class="list-menu__item">
                           <a href="{{ childlink.url }}" class="sidebar-navigation-menu__link {% if url == current_url %}sidebar-navigation-menu__link--current{% endif %}">
-                            {% if url == current_url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ childlink.title }}
+                            {% if url == current_url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ childlink.title | escape_once }}
                           </a>
                           {% if childlink.items_count > 0 %}
                             <input type="checkbox" id="sidebar-navigation-menu-grandchild-{{ menu_index }}-{{ forloop.index }}{% if mode == "mobile" %}-mobile{% endif %}" {% if mode == "desktop" %}checked{% endif %}>
@@ -56,7 +56,7 @@
                                 {% assign url = grandchildlink.url | strip %}
                                 <li class="list-menu__item">
                                   <a href="{{ grandchildlink.url }}" class="sidebar-navigation-menu__link {% if url == current_url %}sidebar-navigation-menu__link--current{% endif %}">
-                                    {% if url == current_url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ grandchildlink.title }}
+                                    {% if url == current_url %}{% render 'icon', name: 'caret-right', style: 'regular' %}{% endif %}{{ grandchildlink.title | escape_once }}
                                   </a>
                                 </li>
                               {% endfor %}

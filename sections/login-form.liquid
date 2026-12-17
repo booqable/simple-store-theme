@@ -1,10 +1,10 @@
 {{ "account.css" | asset_url | stylesheet_tag }}
 
 <div class="account">
-  <h3 class="account__title">{{ "auth.sign_in.title" | user_t }}</h3>
+  <h3 class="account__title">{{ "auth.sign_in.title" | user_t | escape_once }}</h3>
 
   <div class="account__divider">
-    {{ "auth.sign_in.description" | user_t }}
+    {{ "auth.sign_in.description" | user_t | escape_once }}
   </div>
 
   {%- if alert -%}
@@ -17,7 +17,7 @@
 
   {% form 'login' %}
     <div>
-      <label for="user_email" class="account-fieldset__label">{{ "auth.fields.email" | user_t }}</label>
+      <label for="user_email" class="account-fieldset__label">{{ "auth.fields.email" | user_t | escape_once }}</label>
       <input
         value="{{ form.email }}"
         class="account-fieldset__input"
@@ -30,7 +30,7 @@
     </div>
 
     <div>
-      <label for="user_password" class="account-fieldset__label">{{ "auth.fields.password" | user_t }}</label>
+      <label for="user_password" class="account-fieldset__label">{{ "auth.fields.password" | user_t | escape_once }}</label>
       <input
         value="{{ form.password }}"
         class="account-fieldset__input"
@@ -42,7 +42,7 @@
     </div>
 
     <div class="account__divider">
-      <a href="{{ routes.new_reset_password_url }}" class="account__link">{{ "auth.forgot_password_button" | user_t }}</a>
+      <a href="{{ routes.new_reset_password_url }}" class="account__link">{{ "auth.forgot_password_button" | user_t | escape_once }}</a>
     </div>
 
     <div class="account__divider">
@@ -50,18 +50,18 @@
         type="submit"
         class="account__button account__button--primary"
         name="commit"
-        value="{{ "auth.sign_in_button" | user_t }}"
+        value="{{ "auth.sign_in_button" | user_t | escape_once }}"
       >
     </div>
 
     <hr class="account__separator" />
 
     {%- if shop.allow_signup -%}
-      <a href="{{ routes.register_url }}" class="account__button account__button--secondary account__divider">{{ "auth.sign_in.create_account" | user_t }}</a>
+      <a href="{{ routes.register_url }}" class="account__button account__button--secondary account__divider">{{ "auth.sign_in.create_account" | user_t | escape_once }}</a>
     {%- endif -%}
 
     {%- if shop.allow_guest_checkout and guest_checkout_url -%}
-      <a href="{{ guest_checkout_url }}" class="account__button account__button--minimal">{{ "auth.sign_in.continue_as_guest" | user_t }}</a>
+      <a href="{{ guest_checkout_url }}" class="account__button account__button--minimal">{{ "auth.sign_in.continue_as_guest" | user_t | escape_once }}</a>
     {%- endif -%}
 
   {% endform %}

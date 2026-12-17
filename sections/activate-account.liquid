@@ -7,15 +7,15 @@
   </div>
 
   <h3 class="account__title account__title--centered">
-    {{ "auth.user_confirmed" | user_t }}
+    {{ "auth.user_confirmed" | user_t | escape_once }}
   </h3>
 
   <div class="description description--centered">
-    {{ "auth.user_confirmed_description" | user_t }}
+    {{ "auth.user_confirmed_description" | user_t | escape_once }}
   </div>
 
   <a href="{{ routes.login_url }}" class="account__button account__button--primary">
-    {{ "auth.sign_in_button" | user_t }}
+    {{ "auth.sign_in_button" | user_t | escape_once }}
   </a>
 
 </div>

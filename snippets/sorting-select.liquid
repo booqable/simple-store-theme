@@ -1,17 +1,17 @@
 <select id="sorting" class="sorting-select">
   <option value="default" {% if default_value == "default" %}SELECTED{% endif %}>
-    {{ "store.sorting_standard" | user_t }}
+    {{ "store.sorting_standard" | user_t | escape_once }}
   </option>
   <option value="name" {% if default_value == "name" %}SELECTED{% endif %}>
-    {{ "store.sorting_alphabetical_asc" | user_t }}
+    {{ "store.sorting_alphabetical_asc" | user_t | escape_once }}
   </option>
   <option value="-name" {% if default_value == "-name" %}SELECTED{% endif %}>
-    {{ "store.sorting_alphabetical_desc" | user_t }}
+    {{ "store.sorting_alphabetical_desc" | user_t | escape_once }}
   </option>
   <option value="-created_at" {% if default_value == "-created_at" %}SELECTED{% endif %}>
-    {{ "store.sorting_newest" | user_t }}
+    {{ "store.sorting_newest" | user_t | escape_once }}
   </option>
   <option value="-popularity_score" {% if default_value == "-popularity_score" %}SELECTED{% endif %}>
-    {{ "store.sorting_popularity" | user_t }}
+    {{ "store.sorting_popularity" | user_t | escape_once }}
   </option>
 </select>

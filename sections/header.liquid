@@ -78,7 +78,7 @@
         <{{ logo_tag }} class="header__logo-heading">
           <img
             src="{{ section.settings.logo | image_url }}"
-            alt="{{ shop.name }}"
+            alt="{{ shop.name | escape_once }}"
             class="header__image-logo"
           >
         </{{ logo_tag }}>
@@ -88,18 +88,18 @@
         <{{ logo_tag }} class="header__logo-heading">
           <img
             src="{{ shop.logo_url }}"
-            alt="{{ shop.name }}"
+            alt="{{ shop.name | escape_once }}"
             class="header__image-logo"
           >
         </{{ logo_tag }}>
       {% else %}
-        <{{ logo_tag }} class="header__text-logo">{{ shop.name }}</{{ logo_tag }}>
+        <{{ logo_tag }} class="header__text-logo">{{ shop.name | escape_once }}</{{ logo_tag }}>
       {% endif %}
     </a>
   </div>
 
   <div class="header__actions-container">
-    {% assign search_label = "store.search_products" | user_t %}
+    {% assign search_label = "store.search_products" | user_t | escape_once %}
     <div class="header-search">
         <button type="button" class="header-search__trigger" aria-label="{{ search_label }}" aria-expanded="false" aria-controls="header-search-wrapper">
         {% render 'icon', name: 'magnifying-glass', style: 'light', class: 'header-search__icon open' %}
@@ -110,7 +110,7 @@
             {% render 'icon', name: 'magnifying-glass', style: 'light', class: 'header-search__icon' %}
             <input type="search" name="q" class="header-search__input" placeholder="{{ search_label }}" aria-label="{{ search_label }}">
             </div>
-            <button type="button" class="header-search__trigger" aria-label="{{ "store.close" | user_t }}" aria-expanded="false" aria-controls="header-search-wrapper">
+            <button type="button" class="header-search__trigger" aria-label="{{ "store.close" | user_t | escape_once }}" aria-expanded="false" aria-controls="header-search-wrapper">
             {% render 'icon', name: 'xmark', style: 'light', class: 'header-search__icon close' %}
             </button>
         </form>

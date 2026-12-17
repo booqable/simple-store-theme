@@ -47,7 +47,7 @@
             {% if section.settings.logo.url != blank %}
               <img
                 src="{{ section.settings.logo | image_url }}"
-                alt="{{ shop.name }}"
+                alt="{{ shop.name | escape_once }}"
                 class="header__image-logo"
               >
             {% elsif section.settings.custom_title != blank %}
@@ -55,11 +55,11 @@
             {% elsif shop.logo_url != blank %}
               <img
                 src="{{ shop.logo_url }}"
-                alt="{{ shop.name }}"
+                alt="{{ shop.name | escape_once }}"
                 class="header__image-logo"
               >
             {% else %}
-              <h1 class="header__text-logo">{{ shop.name }}</h1>
+              <h1 class="header__text-logo">{{ shop.name | escape_once }}</h1>
             {% endif %}
           </a>
       </div>
