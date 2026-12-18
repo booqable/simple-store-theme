@@ -22,6 +22,6 @@
     href="{{ routes.root_url }}"
     class="bq-button bq-button--solid bq-button--size-md"
   >
-    {{ "store.browse_all_products" | user_t | default: "Browse all products" }}
+    {{ "store.browse_all_products" | user_t | default: "Browse all products" | escape_once }}
   </a>
 </div>

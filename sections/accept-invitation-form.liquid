@@ -11,24 +11,24 @@
   {%- endif -%}
 
   {%- if success_link_url -%}
-    <a href="{{ success_link_url }}">{{ "auth.invite.success_link_label" | user_t }}</a>
+    <a href="{{ success_link_url }}">{{ "auth.invite.success_link_label" | user_t | escape_once }}</a>
   {%- endif -%}
 
   {%- if hide_form == false -%}
     <div class="account__alert account__alert--info">
       <p>
-        {{ "auth.invite.you_are_invited" | user_t }}
+        {{ "auth.invite.you_are_invited" | user_t | escape_once }}
       </p>
 
       <p>
-        {{ "auth.invite.please_enter_password" | user_t }}
+        {{ "auth.invite.please_enter_password" | user_t | escape_once }}
       </p>
     </div>
 
     {% form 'accept_invitation' %}
-      {%- assign password_label = "auth.fields.password" | user_t -%}
-      {%- assign password_confirmation_label = "auth.fields.password_confirmation" | user_t -%}
-      {%- assign button_accept_label = "auth.invite.accept" | user_t -%}
+      {%- assign password_label = "auth.fields.password" | user_t | escape_once -%}
+      {%- assign password_confirmation_label = "auth.fields.password_confirmation" | user_t | escape_once -%}
+      {%- assign button_accept_label = "auth.invite.accept" | user_t | escape_once -%}
       {%- render 'form-password-session-pages',
           form: form,
           form_name: "accept_invitation",

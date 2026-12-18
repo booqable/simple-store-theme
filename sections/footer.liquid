@@ -18,11 +18,11 @@
           <ul class="list-menu footer__menu footer__menu--align-{{ block.settings.align }}">
             {% for link in block.settings.menu.items %}
               <li class="list-menu__item">
-                <a href="{{ link.url }}" class="footer__nav-item">{{ link.title }}</a>
+                <a href="{{ link.url }}" class="footer__nav-item">{{ link.title | escape_once }}</a>
                 {% if link.items_count > 0 %}
                   <div class="list-menu list-menu--vertical footer__submenu">
                     {% for childlink in link.items %}
-                      <a href="{{ childlink.url }}" class="footer__nav-subitem">{{ childlink.title }}</a>
+                      <a href="{{ childlink.url }}" class="footer__nav-subitem">{{ childlink.title | escape_once }}</a>
                     {% endfor %}
                   </div>
                 {% endif %}
@@ -69,7 +69,7 @@
 
       <div class="footer__copyright footer__copyright--align-{{ section.settings.align_copyright }}">
         {% if section.settings.show_copyright %}
-          &copy; {{ "now" | date: "%Y" }}, {{ shop.name }}
+          &copy; {{ "now" | date: "%Y" }}, {{ shop.name | escape_once }}
           {% if show_powered_by %}
             &nbsp;|&nbsp;
           {% endif %}

@@ -11,7 +11,7 @@
 </div>
 <div class="product-details">
   <div class="product-info">
-    <h1 class="product-info__title">{{ product.name }}</h1>
+    <h1 class="product-info__title">{{ product.name | escape_once }}</h1>
 
     {% if product.description != blank and section.settings.description_placement == "top" %}
       <div class="product-description">
@@ -23,7 +23,7 @@
 
     <div class="product-button">
       {% if product.variants.size > 1 %}
-        <p class="product-info__label">{{ 'store.variant' | user_t }}</p>
+        <p class="product-info__label">{{ 'store.variant' | user_t | escape_once }}</p>
       {% endif %}
       {{ product | bundle_items }}
       {{ product | product_variations_select }}

@@ -27,10 +27,10 @@
       }}{% endif %}</a>
       {{ product | product_availability }}
       <a class="product__link" href="{{ product.url }}">
-        <h3 class="product__name">{{ product.name }}</h3>
+        <h3 class="product__name">{{ product.name | escape_once }}</h3>
       </a>
       {%- if product.excerpt != blank and section.settings.show_excerpt -%}
-        <div class="product__description">{{- product.excerpt -}}</div>
+        <div class="product__description">{{- product.excerpt | escape_once -}}</div>
       {%- endif -%}
       {%- if price and price_label -%}
         {{ price }}

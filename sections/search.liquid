@@ -3,9 +3,9 @@
 
 {% if results_count > 0 %}
   <a href="{{ routes.root_url }}" class="bq-breadcrumb">
-    {% render 'icon', name: 'chevron-left', style: 'solid' %} {{ "store.home" | user_t | default: "Home" }}
+    {% render 'icon', name: 'chevron-left', style: 'solid' %} {{ "store.home" | user_t | default: "Home" | escape_once }}
   </a>
-<h1 class="search__title">{{ "store.search_results_for" | user_t | default: "Search results for" }} “{{ query }}”</h1>
+<h1 class="search__title">{{ "store.search_results_for" | user_t | default: "Search results for" | escape_once }} “{{ query }}”</h1>
 {% endif %}
 {% paginate results %}
   {% assign card_image_fit = settings.product_card_image_fit %}
@@ -23,8 +23,8 @@
 
   <div class="search-results{% if results_count == 0 %} no-results{% endif %}"{% if card_image_fit != blank %} style="{{- image_variables | escape -}}"{% endif %}>
     {% if results_count == 0 %}
-      {% assign cleanstate_heading = "store.no_search_results.heading" | user_t | default: "Unfortunately, we couldn’t find any matches" %}
-      {% assign cleanstate_text = "store.no_search_results.text" | user_t | default: "Please check if it’s spelled correctly or try searching for something else. You could also try browsing our products." %}
+      {% assign cleanstate_heading = "store.no_search_results.heading" | user_t | default: "Unfortunately, we couldn’t find any matches" | escape_once %}
+      {% assign cleanstate_text = "store.no_search_results.text" | user_t | default: "Please check if it’s spelled correctly or try searching for something else. You could also try browsing our products." | escape_once %}
       {% include "cleanstate" %}
     {% else %}
       {% for result in results %}
@@ -45,10 +45,10 @@
           }}{% endif %}</a>
           {{ result | product_availability }}
           <a class="product__link" href="{{ result.url }}">
-            <h3 class="product__name">{{ result.name }}</h3>
+            <h3 class="product__name">{{ result.name | escape_once }}</h3>
           </a>
           {%- if result.excerpt != blank and section.settings.show_excerpt -%}
-            <div class="product__description">{{- result.excerpt -}}</div>
+            <div class="product__description">{{- result.excerpt | escape_once -}}</div>
           {%- endif -%}
           {{ result | product_price_label }}
           {{ result | product_price }}

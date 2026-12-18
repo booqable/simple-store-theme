@@ -7,7 +7,7 @@
     {% if section.settings.title != blank %}
       {{ section.settings.title }}
     {% else %}
-      {{ cart.title }}
+      {{ cart.title | escape_once }}
     {% endif %}
   </h3>
 {% endif %}

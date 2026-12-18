@@ -2,7 +2,7 @@
 <meta property="og:title" content="{{ page_title }}">
 <meta name="twitter:title" content="{{ page_title }}">
 
-<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:site_name" content="{{ shop.name | escape_once }}">
 
 {% if shop.favicon_url %}
   <link rel="shortcut icon" href="{{ shop.favicon_url }}" />
@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="{{ page_meta_image_url }}">
 
   {% if page_meta_image_alt != blank %}
-    <meta property="og:image:alt" content="{{ page_meta_image_alt }}">
-    <meta name="twitter:image:alt" content="{{ page_meta_image_alt }}">
+    <meta property="og:image:alt" content="{{ page_meta_image_alt | escape_once }}">
+    <meta name="twitter:image:alt" content="{{ page_meta_image_alt | escape_once }}">
   {% endif %}
 {% endif %}

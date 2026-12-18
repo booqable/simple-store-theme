@@ -13,7 +13,7 @@
           {% if all_products.show_in_store %}
             <li class="list-menu__item">
               <span class="list-menu__item-wrapper">
-                <a href="{{ root }}" class="sidebar-navigation-menu__link">{{ all_products.name }}</a>
+                <a href="{{ root }}" class="sidebar-navigation-menu__link">{{ all_products.name | escape_once }}</a>
               </span>
             </li>
           {% endif %}
@@ -30,7 +30,7 @@
                   </label>
                 {%  endif %}
                 <a href="{{ url }}" class="sidebar-navigation-menu__link {% if current_url == url %}sidebar-navigation-menu__link--current{% endif %} {% if collection.has_children %} sidebar-navigation-menu__link--with-children{% endif %}">
-                  {{ collection.name }}
+                  {{ collection.name | escape_once }}
                 </a>
               </span>
               {% if collection.has_children %}
@@ -48,7 +48,7 @@
                           </label>
                         {%  endif %}
                         <a href="{{ url }}" class="sidebar-navigation-menu__link {% if url == current_url %}sidebar-navigation-menu__link--current{% endif %}">
-                          {{ child_collection.name }}
+                          {{ child_collection.name | escape_once }}
                         </a>
                       </span>
                       {% if child_collection.has_children %}
@@ -57,7 +57,7 @@
                             {% assign url = grandchild_collection.url | strip %}
                             <li class="list-menu__item">
                               <a href="{{ url }}" class="sidebar-navigation-menu__link {% if url == current_url %}sidebar-navigation-menu__link--current{% endif %}">
-                                {{ grandchild_collection.name }}
+                                {{ grandchild_collection.name | escape_once }}
                               </a>
                             </li>
                           {% endfor %}

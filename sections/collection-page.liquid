@@ -70,10 +70,10 @@
                 </a>
                 {{ item | product_availability }}
                 <a class="product__link" href="{{ item.url }}">
-                  <h3 class="product__name">{{ item.name }}</h3>
+                  <h3 class="product__name">{{ item.name | escape_once }}</h3>
                 </a>
                 {%- if item.excerpt != blank and section.settings.show_excerpt -%}
-                  <div class="product__description">{{- item.excerpt -}}</div>
+                  <div class="product__description">{{- item.excerpt | escape_once -}}</div>
                 {%- endif -%}
                 {{ item | product_price_label }}
                 {{ item | product_price }}
@@ -87,8 +87,8 @@
           {% endif %}
         {% endpaginate %}
       {% else %}
-        {% assign cleanstate_heading = "store.empty_collection.heading" | user_t | default: "No products" %}
-        {% assign cleanstate_text = "store.empty_collection.text" | user_t | default: "Unfortunately, we couldn’t find any products in this collection." %}
+        {% assign cleanstate_heading = "store.empty_collection.heading" | user_t | default: "No products" | escape_once %}
+        {% assign cleanstate_text = "store.empty_collection.text" | user_t | default: "Unfortunately, we couldn’t find any products in this collection." | escape_once %}
         {% include "cleanstate" %}
       {% endif %}
     </div>
