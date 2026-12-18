@@ -1,4 +1,5 @@
-<select id="sorting" class="sorting-select">
+{% assign sort_label = "store.sort_products" | user_t | default: "Sort products" %}
+<select id="sorting" class="sorting-select" aria-label="{{ sort_label | escape }}">
   <option value="default" {% if default_value == "default" %}SELECTED{% endif %}>
     {{ "store.sorting_standard" | user_t }}
   </option>
